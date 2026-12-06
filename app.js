@@ -4,9 +4,9 @@ yesterday.setDate(today.getDate()-1)
 
 //tasks array of task objects
 const tasks=[
-    {id: 1, name: "Create clockit basic", xp: 20, completed: false, category: "medium"},
-    {id: 2, name: "Do dsa hard problem", xp: 30, completed: false, category: "hard"},
-    {id: 3, name: "Create hackerrank profile", xp: 10, completed: false, category: "easy"},
+    {id: 1, name: "Create clockit basic", xp: 20, completed: false, category: "medium",  createdAt: today},
+    {id: 2, name: "Do dsa hard problem", xp: 30, completed: false, category: "hard", createdAt: today},
+    {id: 3, name: "Create hackerrank profile", xp: 10, completed: false, category: "easy", createdAt: today},
 ]
 
 //a user object
@@ -16,6 +16,9 @@ const user={
     streak: 2,
     lastCompletedDate:yesterday,
 }
+
+//xp array
+const XP_BY_CATEGORY = { easy: 10, medium: 20, hard: 30 };
 
 //calculate level based on xp
 function calculateLevel(user){
@@ -76,17 +79,11 @@ function renderTasks(tasks){
 
 //add task function to add new task
 function addTask(tasks,input,category){
-    const id=Date.now()
-    let xp=0
-    if(category=="easy"){
-        xp=10
-    }else if(category=="medium"){
-        xp=20
-    }else{
-        xp=30
-    }
+    const creationTime=Date.now()
+    const xp=XP_BY_CATEGORY[category]
 
-    const taskObject={id:id, name: input, xp:xp, completed:false, category:category}
+    //created task object and pushed it to task array
+    const taskObject={id:creationTime, name: input, xp:xp, completed:false, category:category, createdAt:creationTime}
     tasks.push(taskObject)
     
 }
@@ -94,14 +91,14 @@ function addTask(tasks,input,category){
 //event listener on add button
 const addBtn=document.getElementById("add-btn")
 addBtn.addEventListener('click',function(){
-    const input=document.getElementById("task-name")
-    const cat=document.getElementById("category-select")
+    const input=document.getElementById("task-name").value.trim()
+    const cat=document.getElementById("category-select").value
 
     //check if input and category are valid
-    if(input.value==""){
+    if(input==""){
         alert("Please enter a task")
     }else{
-        addTask(tasks,input.value,cat.value)
+        addTask(tasks,input,cat)
         renderTasks(tasks)  
         input.value=""
     }
