@@ -7,15 +7,25 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- stats -->
+    <div class="totalxp">TotalXp:- <span></span></div>
+    <div class="level">Level:- <span></span></div>
+    <div class="streak">Streak:- <span></span></div>
+    <!-- input box to enter task -->
     <label for="task-name">Enter Your Task: </label>
     <input id="task-name" type="text" placeholder="Ex- Go for walk" >
+    <!-- task difficulty -->
     <select name="category" id="category-select">
-        <option value="">Choose one</option>
+        <!-- <option value="">Choose one</option> -->
         <option value="easy">Easy</option>
         <option value="medium">Medium</option>
         <option value="hard">Hard</option>
     </select>
-    <button>Add</button>
-    <script src="app.js"></script>
+    <!-- add button -->
+    <button id="add-btn">Add</button>
+    <!-- list of tasks -->
+    <div id="task-list"></div>
+
+    <script src="app.js" defer></script>
 </body>
 </html>
