@@ -3,7 +3,7 @@ const yesterday=new Date();
 yesterday.setDate(today.getDate()-1)
 
 //tasks array of task objects
-const tasks=[
+let tasks=[
     {id: 1, name: "Create clockit basic", xp: 20, completed: false, category: "medium",  createdAt: today},
     {id: 2, name: "Do dsa hard problem", xp: 30, completed: false, category: "hard", createdAt: today},
     {id: 3, name: "Create hackerrank profile", xp: 10, completed: false, category: "easy", createdAt: today},
@@ -22,7 +22,7 @@ const XP_BY_CATEGORY = { easy: 10, medium: 20, hard: 30 };
 
 //calculate level based on xp
 function calculateLevel(user){
-    user.level=Math.floor(user.xp/100)
+    user.level=Math.floor(user.totalXp/100)
 }
 
 //add xp gained to current xp
@@ -41,6 +41,10 @@ function completeTask(task,user){
 
 //update streak 
 function updateStreak(user){
+    const today=new Date()
+    const yesterday=new Date(today)
+    yesterday.setDate(today.getDate()-1)
+
     if(user.lastCompletedDate==null){
         user.lastCompletedDate=today
         user.streak=1
@@ -70,11 +74,51 @@ function renderTasks(tasks){
     taskdiv.innerHTML=""
     
     for(const task of tasks){
+        //div for a single task
         const newDiv=document.createElement("div")
+
+        //complete button for each task
+        const completeBtn=document.createElement("button")
+        completeBtn.textContent="complete"
+        completeBtn.className="completeBtn"
+
+        //event listener on complete button
+        completeBtn.addEventListener("click", function(){
+            completeTask(task,user)
+            renderTasks(tasks)
+            renderStats(user)
+        })
+
         newDiv.className="task-item"
+        newDiv.id=task.id
         newDiv.textContent=`${task.name} . ${task.category} . ${task.xp} XP`
+        newDiv.append(completeBtn)
+        
+        //check if task is completed
+        if(task.completed==true){
+            completeBtn.disabled=true
+            newDiv.style.textDecoration="line-through"
+            newDiv.classList.add("done")
+        }
+
+        //appending task to the taskdiv
         taskdiv.append(newDiv)
     }
+}
+
+//render stats
+function renderStats(user){
+    const totalxp=document.getElementById("totalxp")
+    const level=document.getElementById("level")
+    const streak=document.getElementById("streak")
+
+    const displayXp=totalxp.querySelector(".display-stats")
+    const displayLevel=level.querySelector(".display-stats")
+    const displayStreak=streak.querySelector(".display-stats")
+
+    displayXp.textContent=user.totalXp
+    displayLevel.textContent=user.level
+    displayStreak.textContent=user.streak
 }
 
 //add task function to add new task
@@ -91,18 +135,24 @@ function addTask(tasks,input,category){
 //event listener on add button
 const addBtn=document.getElementById("add-btn")
 addBtn.addEventListener('click',function(){
-    const input=document.getElementById("task-name").value.trim()
+    const input=document.getElementById("task-name")
     const cat=document.getElementById("category-select").value
 
     //check if input and category are valid
-    if(input==""){
+    if(input.value.trim()==""){
         alert("Please enter a task")
     }else{
-        addTask(tasks,input,cat)
+        addTask(tasks,input.value.trim(),cat)
         renderTasks(tasks)  
         input.value=""
     }
 
 })
 
+
+
+
+
+
 renderTasks(tasks)
+renderStats(user)
