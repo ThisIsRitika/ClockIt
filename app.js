@@ -17,6 +17,12 @@ const user={
     lastCompletedDate:yesterday,
 }
 
+//saving tasks and user in local storage
+function saveData(){
+    localStorage.setItem("tasks",JSON.stringify(tasks))
+    localStorage.setItem("user",JSON.stringify(user))
+}
+
 //xp array
 const XP_BY_CATEGORY = { easy: 10, medium: 20, hard: 30 };
 
@@ -37,6 +43,8 @@ function completeTask(task,user){
 
     addXP(task.xp,user)
     calculateLevel(user)
+    updateStreak(user)
+    saveData()
 }
 
 //update streak 
@@ -65,7 +73,7 @@ function updateStreak(user){
 
 //delete task
 function deleteTask(tasks,id){
-    return tasks.filter(task => task.id !== id)
+    return tasks.filter(task => task.id !== id)    
 }
 
 //render task on browser screen
@@ -97,6 +105,7 @@ function renderTasks(){
         //event listener for delete button
         deleteBtn.addEventListener("click",function(){
             tasks=deleteTask(tasks,task.id)
+            saveData()
             renderTasks()
         })
 
@@ -141,6 +150,7 @@ function addTask(tasks,input,category){
     //created task object and pushed it to task array
     const taskObject={id:creationTime, name: input, xp:xp, completed:false, category:category, createdAt:creationTime}
     tasks.push(taskObject)
+    saveData()
     
 }
 
@@ -155,13 +165,11 @@ addBtn.addEventListener('click',function(){
         alert("Please enter a task")
     }else{
         addTask(tasks,input.value.trim(),cat)
-        renderTasks(tasks)  
+        renderTasks()  
         input.value=""
     }
 
 })
-
-
 
 
 
