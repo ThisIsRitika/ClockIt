@@ -69,7 +69,7 @@ function deleteTask(tasks,id){
 }
 
 //render task on browser screen
-function renderTasks(tasks){
+function renderTasks(){
     const taskdiv=document.getElementById("task-list")
     taskdiv.innerHTML=""
     
@@ -79,20 +79,32 @@ function renderTasks(tasks){
 
         //complete button for each task
         const completeBtn=document.createElement("button")
-        completeBtn.textContent="complete"
+        completeBtn.textContent="Complete"
         completeBtn.className="completeBtn"
+
+        //delete button for each task
+        const deleteBtn=document.createElement("button")
+        deleteBtn.textContent="Delete"
+        deleteBtn.className="deleteBtn"
 
         //event listener on complete button
         completeBtn.addEventListener("click", function(){
             completeTask(task,user)
-            renderTasks(tasks)
-            renderStats(user)
+            renderTasks()
+            renderStats()
+        })
+
+        //event listener for delete button
+        deleteBtn.addEventListener("click",function(){
+            tasks=deleteTask(tasks,task.id)
+            renderTasks()
         })
 
         newDiv.className="task-item"
         newDiv.id=task.id
         newDiv.textContent=`${task.name} . ${task.category} . ${task.xp} XP`
         newDiv.append(completeBtn)
+        newDiv.append(deleteBtn)
         
         //check if task is completed
         if(task.completed==true){
@@ -107,7 +119,7 @@ function renderTasks(tasks){
 }
 
 //render stats
-function renderStats(user){
+function renderStats(){
     const totalxp=document.getElementById("totalxp")
     const level=document.getElementById("level")
     const streak=document.getElementById("streak")
@@ -154,5 +166,5 @@ addBtn.addEventListener('click',function(){
 
 
 
-renderTasks(tasks)
-renderStats(user)
+renderTasks()
+renderStats()
