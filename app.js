@@ -4,13 +4,13 @@ yesterday.setDate(today.getDate()-1)
 
 //tasks array of task objects
 let tasks=[
-    {id: 1, name: "Create clockit basic", xp: 20, completed: false, category: "medium",  createdAt: today},
-    {id: 2, name: "Do dsa hard problem", xp: 30, completed: false, category: "hard", createdAt: today},
-    {id: 3, name: "Create hackerrank profile", xp: 10, completed: false, category: "easy", createdAt: today},
+    {id: 1, name: "Create clockit basic", xp: 20, completed: false, category: "medium",  createdAt: Date.now()},
+    {id: 2, name: "Do dsa hard problem", xp: 30, completed: false, category: "hard", createdAt: Date.now()},
+    {id: 3, name: "Create hackerrank profile", xp: 10, completed: false, category: "easy", createdAt: Date.now()},
 ]
 
 //a user object
-const user={
+let user={
     totalXp: 90,
     level: 1,
     streak: 2,
@@ -22,6 +22,13 @@ function saveData(){
     localStorage.setItem("tasks",JSON.stringify(tasks))
     localStorage.setItem("user",JSON.stringify(user))
 }
+
+let storeTask=JSON.parse(localStorage.getItem("tasks"))
+let storeUser=JSON.parse(localStorage.getItem("user"))
+
+if(storeTask!=null) tasks=storeTask
+if(storeUser!=null) user=storeUser
+if(user.lastCompletedDate!=null) user.lastCompletedDate=new Date(user.lastCompletedDate)
 
 //xp array
 const XP_BY_CATEGORY = { easy: 10, medium: 20, hard: 30 };
@@ -75,6 +82,7 @@ function updateStreak(user){
 function deleteTask(tasks,id){
     return tasks.filter(task => task.id !== id)    
 }
+
 
 //render task on browser screen
 function renderTasks(){
