@@ -14,20 +14,27 @@
         <div id="streak"><span class="stat-name">Streak</span><span class="display-stats"></span></div>        
     </div>
     
-    <!-- input box to enter task -->
-    <label for="task-name">Enter Your Task: </label>
-    <input id="task-name" type="text" placeholder="Ex- Go for walk" >
-    <!-- task difficulty -->
-    <select name="category" id="category-select">
-        <!-- <option value="">Choose one</option> -->
-        <option value="easy">Easy</option>
-        <option value="medium">Medium</option>
-        <option value="hard">Hard</option>
-    </select>
-    <!-- add button -->
-    <button id="add-btn">Add</button>
-    <!-- list of tasks -->
-    <div id="task-list"></div>
+    <div class="input-task-container">
+        <!-- input box to enter task -->
+        <div class="input-container">
+            <label for="task-name" class="input-label">Enter Your Task: </label>
+            <input id="task-name" type="text" placeholder="Ex- Go for walk" >
+            <!-- task difficulty -->
+            <select name="category" id="category-select">
+                <!-- <option value="">Choose one</option> -->
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+            <!-- add button -->
+            <button id="add-btn">Add</button>
+        </div>
+        
+        <!-- list of tasks -->
+        <div id="task-list"></div>
+    </div>
+
+    
 
     <script src="app.js" defer></script>
 </body>

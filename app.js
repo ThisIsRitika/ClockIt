@@ -92,6 +92,7 @@ function renderTasks(){
     for(const task of tasks){
         //div for a single task
         const newDiv=document.createElement("div")
+        const taskSpan=document.createElement("span")
 
         //complete button for each task
         const completeBtn=document.createElement("button")
@@ -117,9 +118,12 @@ function renderTasks(){
             renderTasks()
         })
 
-        newDiv.className="task-item"
-        newDiv.id=task.id
-        newDiv.textContent=`${task.name} . ${task.category} . ${task.xp} XP`
+        newDiv.className="task-box"
+        taskSpan.className="task-span"
+        taskSpan.id=task.id
+
+        taskSpan.textContent=`${task.name} . ${task.category} . ${task.xp} XP`
+        newDiv.append(taskSpan)
         newDiv.append(completeBtn)
         newDiv.append(deleteBtn)
         

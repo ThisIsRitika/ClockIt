@@ -4,7 +4,7 @@
 }
 
 body{
-    background-color: #541a2e;
+    background-color: whitesmoke;
 }
 
 #task-list{
@@ -29,9 +29,9 @@ body{
     text-align: center;
     margin: 25px;
     padding: 10px;
-    border: solid salmon 2px;
-    border-radius: 5px;
-    background-color: #ffa586;
+    border: solid #384358 2px;
+    border-radius: 25px;
+    background-color: whitesmoke;
     color: #384358;
 }
 
@@ -43,9 +43,9 @@ body{
     text-align: center;
     margin: 25px;
     padding: 10px;
-    border: solid salmon 2px;
-    border-radius: 5px;
-    background-color: #ffa586;
+    border: solid #384358 2px;
+    border-radius: 25px;
+    background-color: whitesmoke;
     color: #384358;
 }
 
@@ -57,9 +57,9 @@ body{
     text-align: center;
     margin: 25px;
     padding: 10px;
-    border: solid salmon 2px;
-    border-radius: 5px;
-    background-color: #ffa586;
+    border: solid #384358 2px;
+    border-radius: 25px;
+    background-color: whitesmoke;
     color: #384358;
 }
 
@@ -72,13 +72,77 @@ body{
 }
 
 
+/* main input task box with add input and task list*/
+.input-task-container{
+    height: 350px;
+    width: 700px;
+    margin: 20px 295px;
+    border: solid #384358 2px;
+    border-radius: 20px;
+    
+}
+ /* add input box */
+.input-container{
+    text-align: center;
+    height: 37px;
+    margin: 10px;
+    padding: 10px 10px;
+    border:solid #384358 2px;
+    border-radius: 10px;
+}
+
+/* input label */
+.input-label{
+    margin-right: 10px;
+    font-size: 20px;
+    font-style: italic;
+}
+
+/* input box */
+#task-name{
+    box-sizing: border-box;
+    width: 280px;
+    padding: 7px;
+}
+
+/* category */
+#category-select{
+    height: 32px;
+    width: 100px;
+}
+
+/* add button */
+#add-btn{
+    height: 32px;
+    width: 100px;
+    appearance: none;
+    border: solid #384358 1px;
+    background-color: white;
+}
+
+/* task list */
+#task-list{
+    text-align: left;
+    padding: 10px 20px;
+}
+
+.task-span{
+    font-size: 20px;
+    margin-right: 50px;
+}
 
 .completeBtn{
     margin: 15px;
     padding: 5px;
+    appearance: none;
+    background-color: white;
+    border: solid #384358 1px;
 }
 
 .deleteBtn{
     margin: 15px;
     padding: 6px;
+    appearance: none;
+    background-color: white;
+    border: solid #384358 1px;
 }
