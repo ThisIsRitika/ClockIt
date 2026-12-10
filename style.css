@@ -4,7 +4,7 @@
 }
 
 body{
-    background-color: rgba(255, 172, 237, 0.404);
+    background-color: #541a2e;
 }
 
 #task-list{
@@ -14,6 +14,64 @@ body{
 .task-item{
     margin: 20px;
 }
+
+/* stats styling */
+
+.container{
+    display: flex;
+}
+
+#totalxp{
+    height: 35px;
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin: 25px;
+    padding: 10px;
+    border: solid salmon 2px;
+    border-radius: 5px;
+    background-color: #ffa586;
+    color: #384358;
+}
+
+#level{
+    height: 35px;
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin: 25px;
+    padding: 10px;
+    border: solid salmon 2px;
+    border-radius: 5px;
+    background-color: #ffa586;
+    color: #384358;
+}
+
+#streak{
+    height: 35px;
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin: 25px;
+    padding: 10px;
+    border: solid salmon 2px;
+    border-radius: 5px;
+    background-color: #ffa586;
+    color: #384358;
+}
+
+.stat-name{
+    font-weight: bold;
+}
+.display-stats{
+    margin-top: 5px;
+    font-style: italic;
+}
+
+
 
 .completeBtn{
     margin: 15px;
