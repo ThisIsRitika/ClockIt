@@ -93,6 +93,7 @@ function renderTasks(){
         //div for a single task
         const newDiv=document.createElement("div")
         const taskSpan=document.createElement("span")
+        const btnDiv=document.createElement("div")
 
         //complete button for each task
         const completeBtn=document.createElement("button")
@@ -121,16 +122,18 @@ function renderTasks(){
         newDiv.className="task-box"
         taskSpan.className="task-span"
         taskSpan.id=task.id
+        btnDiv.className="btnDiv"
+
 
         taskSpan.textContent=`${task.name} . ${task.category} . ${task.xp} XP`
+        btnDiv.append(completeBtn)
+        btnDiv.append(deleteBtn)
         newDiv.append(taskSpan)
-        newDiv.append(completeBtn)
-        newDiv.append(deleteBtn)
+        newDiv.append(btnDiv)
         
         //check if task is completed
         if(task.completed==true){
             completeBtn.disabled=true
-            newDiv.style.textDecoration="line-through"
             newDiv.classList.add("done")
         }
 

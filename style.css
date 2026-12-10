@@ -8,48 +8,17 @@ body{
 }
 
 #task-list{
-    padding: 10px;
+    padding: 10px 20px;
 }
 
-.task-item{
-    margin: 20px;
-}
+
 
 /* stats styling */
-
 .container{
     display: flex;
 }
 
-#totalxp{
-    height: 35px;
-    width: 150px;
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    margin: 25px;
-    padding: 10px;
-    border: solid #384358 2px;
-    border-radius: 25px;
-    background-color: whitesmoke;
-    color: #384358;
-}
-
-#level{
-    height: 35px;
-    width: 150px;
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    margin: 25px;
-    padding: 10px;
-    border: solid #384358 2px;
-    border-radius: 25px;
-    background-color: whitesmoke;
-    color: #384358;
-}
-
-#streak{
+.stat-card{
     height: 35px;
     width: 150px;
     display: flex;
@@ -74,9 +43,9 @@ body{
 
 /* main input task box with add input and task list*/
 .input-task-container{
-    height: 350px;
-    width: 700px;
-    margin: 20px 295px;
+    min-height: 350px;
+    max-width: 700px;
+    margin: 20px auto;
     border: solid #384358 2px;
     border-radius: 20px;
     
@@ -120,28 +89,36 @@ body{
     background-color: white;
 }
 
-/* task list */
-#task-list{
-    text-align: left;
-    padding: 10px 20px;
+/* container of task and buttons */
+.task-box{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
+/* task */
 .task-span{
     font-size: 20px;
-    margin-right: 50px;
 }
 
+/* complete button */
 .completeBtn{
-    margin: 15px;
+    margin: 8px;
     padding: 5px;
     appearance: none;
     background-color: white;
     border: solid #384358 1px;
 }
 
+/* task done then done class added to list */
+.done{
+    text-decoration: line-through;
+}
+
+/* delete button */
 .deleteBtn{
-    margin: 15px;
-    padding: 6px;
+    margin: 8px;
+    padding: 5px;
     appearance: none;
     background-color: white;
     border: solid #384358 1px;
