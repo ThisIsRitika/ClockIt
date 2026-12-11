@@ -93,6 +93,9 @@ function renderTasks(){
         //div for a single task
         const newDiv=document.createElement("div")
         const taskSpan=document.createElement("span")
+        const nameSpan=document.createElement("span")
+        const catSpan=document.createElement("span")
+        const xpSpan=document.createElement("span")
         const btnDiv=document.createElement("div")
 
         //complete button for each task
@@ -120,12 +123,23 @@ function renderTasks(){
         })
 
         newDiv.className="task-box"
+
         taskSpan.className="task-span"
         taskSpan.id=task.id
+        nameSpan.className="name-span"
+        catSpan.className="cat-span"
+        catSpan.classList.add(`${task.category}`)
+        xpSpan.className="xp-span"
         btnDiv.className="btnDiv"
+        
+        nameSpan.textContent=`${task.name}`
+        catSpan.textContent=`${task.category}`
+        xpSpan.textContent=`+${task.xp} XP`
+        taskSpan.append(nameSpan)
+        taskSpan.append(catSpan)
+        taskSpan.append(xpSpan)
+        
 
-
-        taskSpan.textContent=`${task.name} . ${task.category} . ${task.xp} XP`
         btnDiv.append(completeBtn)
         btnDiv.append(deleteBtn)
         newDiv.append(taskSpan)
@@ -155,6 +169,17 @@ function renderStats(){
     displayXp.textContent=user.totalXp
     displayLevel.textContent=user.level
     displayStreak.textContent=user.streak
+
+    const xpBar=document.getElementById("xp-fill")
+    if(parseFloat(xpBar.style.width)>(user.totalXp%100)){
+        xpBar.style.transition="none"
+    }
+    
+    xpBar.style.width=`${user.totalXp % 100}%`
+
+    requestAnimationFrame(() => {
+    xpBar.style.transition = ""          // 3. restore it after the browser has drawn
+})
 }
 
 //add task function to add new task

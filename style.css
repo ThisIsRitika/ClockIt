@@ -16,6 +16,9 @@ body{
 /* stats styling */
 .container{
     display: flex;
+    min-height: 50px;
+    max-width: 700px;
+    margin: 20px auto;
 }
 
 .stat-card{
@@ -98,7 +101,48 @@ body{
 
 /* task */
 .task-span{
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+/* task name  */
+.name-span{
     font-size: 20px;
+    flex: 1;
+}
+
+/* task category */
+.cat-span{
+    width: 90px;
+    margin: 5px;
+    padding: 5px;
+    text-align: center;
+    border: solid #384358 1px;
+    border-radius: 5px;
+}
+
+/* all three categories */
+.easy{
+    background-color: rgba(172, 255, 47, 0.224);
+}
+
+.medium{
+    background-color: rgba(255, 166, 0, 0.196);
+}
+
+.hard{
+    background-color: rgba(255, 0, 0, 0.224);
+}
+/* task xp */
+.xp-span{
+    width: 90px;
+    margin: 5px;
+    padding: 5px;
+    text-align: center;
+    border: solid #384358 1px;
+    border-radius: 5px;
+    background-color:#38435816
 }
 
 /* complete button */
@@ -122,4 +166,20 @@ body{
     appearance: none;
     background-color: white;
     border: solid #384358 1px;
+}
+
+/* xp bar */
+.xp-bar{
+    width: 500px;
+    height: 12px;
+    margin: auto;
+    border: solid #384358 1px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#xp-fill{
+    height: 100%;
+    background-color: rgba(114, 177, 250, 0.525);
+    transition: width 2s ease-in;
 }
