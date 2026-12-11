@@ -169,10 +169,15 @@ body{
 }
 
 /* xp bar */
+.stat-bar{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
 .xp-bar{
     width: 500px;
     height: 12px;
-    margin: auto;
     border: solid #384358 1px;
     border-radius: 10px;
     overflow: hidden;
@@ -183,3 +188,6 @@ body{
     background-color: rgba(114, 177, 250, 0.525);
     transition: width 2s ease-in;
 }
+
+
+

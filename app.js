@@ -148,7 +148,7 @@ function renderTasks(){
         //check if task is completed
         if(task.completed==true){
             completeBtn.disabled=true
-            newDiv.classList.add("done")
+            nameSpan.classList.add("done")
         }
 
         //appending task to the taskdiv
@@ -171,11 +171,13 @@ function renderStats(){
     displayStreak.textContent=user.streak
 
     const xpBar=document.getElementById("xp-fill")
+    const xpValue=document.getElementById("xp-value")
     if(parseFloat(xpBar.style.width)>(user.totalXp%100)){
         xpBar.style.transition="none"
     }
-    
+
     xpBar.style.width=`${user.totalXp % 100}%`
+    xpValue.textContent=`${user.totalXp%100} / 100`
 
     requestAnimationFrame(() => {
     xpBar.style.transition = ""          // 3. restore it after the browser has drawn
