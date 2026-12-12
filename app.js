@@ -110,7 +110,11 @@ function renderTasks(){
 
         //event listener on complete button
         completeBtn.addEventListener("click", function(){
+            const currLevel=user.level
             completeTask(task,user)
+            if(currLevel<user.level){
+                showToast(`Yay!! You reached level ${user.level}`)
+            }
             renderTasks()
             renderStats()
         })
@@ -168,7 +172,12 @@ function renderStats(){
 
     displayXp.textContent=user.totalXp
     displayLevel.textContent=user.level
-    displayStreak.textContent=user.streak
+
+    if(user.streak==1){
+        displayStreak.textContent=`${user.streak} day`
+    }else{
+        displayStreak.textContent=`${user.streak} days`
+    }
 
     const xpBar=document.getElementById("xp-fill")
     const xpValue=document.getElementById("xp-value")
@@ -180,8 +189,8 @@ function renderStats(){
     xpValue.textContent=`${user.totalXp%100} / 100`
 
     requestAnimationFrame(() => {
-    xpBar.style.transition = ""          // 3. restore it after the browser has drawn
-})
+        xpBar.style.transition = ""          // 3. restore it after the browser has drawn
+    })
 }
 
 //add task function to add new task
@@ -213,8 +222,40 @@ addBtn.addEventListener('click',function(){
 
 })
 
+//show toast message
+let toastTimer
+function showToast(message){
+    clearTimeout(toastTimer)
+    const toastDiv=document.getElementById("toast");
+    toastDiv.textContent=message
+    toastDiv.classList.add("show")
 
+    toastTimer=setTimeout(()=>{
+        toastDiv.classList.remove("show")
+    },3000)
 
+}
+
+function checkStreakOnLoad(){
+    if(user.lastCompletedDate==null){
+        return
+    }
+    const today=new Date()
+    const yesterday=new Date(today)
+    yesterday.setDate(today.getDate()-1)
+
+    if(user.lastCompletedDate.toDateString()==yesterday.toDateString()){
+        showToast("Complete a task to maintain streak!")
+    }
+
+    if(user.lastCompletedDate.toDateString()!=yesterday.toDateString() && user.lastCompletedDate.toDateString()!=today.toDateString()){
+        const streak=document.getElementById("streak")
+        const displayStreak=streak.querySelector(".display-stats")
+
+        displayStreak.textContent="0 days"
+    }
+}
 
 renderTasks()
 renderStats()
+checkStreakOnLoad()

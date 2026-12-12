@@ -3,15 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ClockIt</title>
+    <title>ClockIt</title> <script src="https://kit.fontawesome.com/1b5a21d4a9.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- toast -->
+    <div id="toast"></div>
     <!-- stats -->
     <div class="container">
         <div id="totalxp" class="stat-card"><span class="stat-name">Total Xp</span> <span class="display-stats"></span></div>
         <div id="level" class="stat-card"><span class="stat-name">Level</span> <span class="display-stats"></span></div>
-        <div id="streak" class="stat-card"><span class="stat-name">Streak</span><span class="display-stats"></span></div>        
+        <div id="streak" class="stat-card">
+            <span class="corner-text">Streak</span>
+            <div id="streak-icon">
+                <i class="fa-solid fa-fire"></i>
+                <span class="display-stats"></span>
+            </div>
+        </div>        
     </div>
     <div class="stat-bar">
         <div class="xp-bar"><div id="xp-fill"></div></div>
