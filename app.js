@@ -88,8 +88,11 @@ function deleteTask(tasks,id){
 function renderTasks(){
     const taskdiv=document.getElementById("task-list")
     taskdiv.innerHTML=""
+
+    let taskCopy=[...tasks];
+    taskCopy.sort((a,b) => a.completed-b.completed);
     
-    for(const task of tasks){
+    for(const task of taskCopy){
         //div for a single task
         const newDiv=document.createElement("div")
         const taskSpan=document.createElement("span")
@@ -158,6 +161,8 @@ function renderTasks(){
         //appending task to the taskdiv
         taskdiv.append(newDiv)
     }
+
+    
 }
 
 //render stats
