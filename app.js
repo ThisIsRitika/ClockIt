@@ -83,14 +83,25 @@ function deleteTask(tasks,id){
     return tasks.filter(task => task.id !== id)    
 }
 
-
+let currFilter="all-filter"
 //render task on browser screen
 function renderTasks(){
     const taskdiv=document.getElementById("task-list")
     taskdiv.innerHTML=""
 
     let taskCopy=[...tasks];
-    taskCopy.sort((a,b) => a.completed-b.completed);
+    taskCopy.sort((a,b) => a.completed-b.completed)
+
+    if(currFilter=='active-filter'){
+        setActive(activeFilter)
+        taskCopy=taskCopy.filter(task=>task.completed==false)
+    }
+    else if(currFilter=='done-filter'){
+        setActive(doneFilter)
+        taskCopy=taskCopy.filter(task=>task.completed==true)
+    }else{
+        setActive(allFilter)
+    }
     
     for(const task of taskCopy){
         //div for a single task
@@ -261,6 +272,29 @@ function checkStreakOnLoad(){
     }
 }
 
+//filters functions
+const activeFilter=document.getElementById("active-filter")
+activeFilter.addEventListener('click',function(){
+    currFilter='active-filter'
+    renderTasks()
+})
+const doneFilter=document.getElementById("done-filter")
+doneFilter.addEventListener('click',function(){
+    currFilter='done-filter'
+    renderTasks()
+})
+const allFilter=document.getElementById("all-filter")
+allFilter.addEventListener('click',function(){
+    currFilter='all-filter'
+    renderTasks()
+})
+
+function setActive(curr){
+    activeFilter.classList.remove("active")
+    doneFilter.classList.remove("active")
+    allFilter.classList.remove("active")
+    curr.classList.add("active")
+}
 renderTasks()
 renderStats()
 checkStreakOnLoad()
