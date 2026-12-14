@@ -4,9 +4,9 @@ yesterday.setDate(today.getDate()-1)
 
 //tasks array of task objects
 let tasks=[
-    {id: 1, name: "Create clockit basic", xp: 20, completed: false, category: "medium",  createdAt: Date.now()},
-    {id: 2, name: "Do dsa hard problem", xp: 30, completed: false, category: "hard", createdAt: Date.now()},
-    {id: 3, name: "Create hackerrank profile", xp: 10, completed: false, category: "easy", createdAt: Date.now()},
+    {id: 1, name: "Create clockit basic", xp: 20, completed: false, category: "medium",  createdAt: Date.now(), completedAt: Date.now()},
+    {id: 2, name: "Do dsa hard problem", xp: 30, completed: false, category: "hard", createdAt: Date.now(), completedAt: Date.now()},
+    {id: 3, name: "Create hackerrank profile", xp: 10, completed: false, category: "easy", createdAt: Date.now(), completedAt: Date.now()},
 ]
 
 //a user object
@@ -47,6 +47,7 @@ function addXP(xp,user){
 function completeTask(task,user){
     if(task.completed==true) return
     task.completed=true
+    task.completedAt=Date.now()
 
     addXP(task.xp,user)
     calculateLevel(user)
@@ -181,10 +182,12 @@ function renderStats(){
     const totalxp=document.getElementById("totalxp")
     const level=document.getElementById("level")
     const streak=document.getElementById("streak")
+    const completedToday=document.getElementById("completed-today")
 
     const displayXp=totalxp.querySelector(".display-stats")
     const displayLevel=level.querySelector(".display-stats")
     const displayStreak=streak.querySelector(".display-stats")
+    const displayCount=completedToday.querySelector(".display-stats")
 
     displayXp.textContent=user.totalXp
     displayLevel.textContent=user.level
@@ -207,6 +210,10 @@ function renderStats(){
     requestAnimationFrame(() => {
         xpBar.style.transition = ""          // 3. restore it after the browser has drawn
     })
+
+    let count=getTodayCount()
+    displayCount.textContent=count
+
 }
 
 //add task function to add new task
@@ -252,6 +259,7 @@ function showToast(message){
 
 }
 
+//check if the streak broke or is about to break
 function checkStreakOnLoad(){
     if(user.lastCompletedDate==null){
         return
@@ -289,11 +297,23 @@ allFilter.addEventListener('click',function(){
     renderTasks()
 })
 
+//set the selected filter to be active
 function setActive(curr){
     activeFilter.classList.remove("active")
     doneFilter.classList.remove("active")
     allFilter.classList.remove("active")
     curr.classList.add("active")
+}
+
+//get number of tasks completed today
+function getTodayCount(){
+    let count=0;
+    let taskCopy=tasks.filter(task=>new Date(task.completedAt).toDateString()==today.toDateString())
+    for(let task of taskCopy){
+        count++;
+    }
+
+    return count
 }
 renderTasks()
 renderStats()
