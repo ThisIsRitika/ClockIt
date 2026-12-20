@@ -14,7 +14,8 @@ let user={
     totalXp: 90,
     level: 1,
     streak: 2,
-    lastCompletedDate:yesterday,
+    lastCompletedDate: yesterday,
+    lastBonusDate: null,
 }
 
 //saving tasks and user in local storage
@@ -96,6 +97,7 @@ function renderTasks(){
     if(currFilter=='active-filter'){
         setActive(activeFilter)
         taskCopy=taskCopy.filter(task=>task.completed==false)
+        
     }
     else if(currFilter=='done-filter'){
         setActive(doneFilter)
@@ -126,10 +128,17 @@ function renderTasks(){
         //event listener on complete button
         completeBtn.addEventListener("click", function(){
             const currLevel=user.level
+
             completeTask(task,user)
-            if(currLevel<user.level){
-                showToast(`Yay!! You reached level ${user.level}`)
-            }
+            const gotBonus=giveDailyBonus(user)
+            calculateLevel(user) //the bonus may have increased level
+            saveData() //save after the bonus 
+
+            let message=""
+            if(gotBonus) message+=`Daily goal reached! +${Daily_BONUS} XP... `
+            if(currLevel<user.level) message+=`Yay!! You reached level ${user.level}`
+            if(message) showToast(message.trim())
+            
             renderTasks()
             renderStats()
         })
@@ -315,8 +324,23 @@ function getTodayCount(){
 
     return count
 }
+
+//fuction to give daily bonus
+const Daily_GOAL=3
+const Daily_BONUS=20
+function giveDailyBonus(user){
+    const today=new Date().toDateString()
+
+    if(user.lastBonusDate==today) return false
+    if(getTodayCount()<Daily_GOAL) return false
+
+    addXP(Daily_BONUS,user)
+    user.lastBonusDate=today
+    return true
+}
+
 renderTasks()
 renderStats()
 checkStreakOnLoad()
 
-//change change change
+
