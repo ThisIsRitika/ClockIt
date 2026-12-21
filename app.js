@@ -105,6 +105,21 @@ function renderTasks(){
     }else{
         setActive(allFilter)
     }
+
+    if(taskCopy.length==0){
+        const emptyMsg=document.createElement("div")
+        emptyMsg.className="empty-state"
+        if(currFilter=="all-filter"){
+            emptyMsg.textContent="Nothing here yet"
+            
+        }else if(currFilter=="active-filter"){
+            emptyMsg.textContent="Nothing to do, Add a task!"
+        }else{
+            emptyMsg.textContent="Nothing completed yet!"
+        }
+
+        taskdiv.append(emptyMsg)    
+    }
     
     for(const task of taskCopy){
         //div for a single task
@@ -124,6 +139,11 @@ function renderTasks(){
         const deleteBtn=document.createElement("button")
         deleteBtn.textContent="Delete"
         deleteBtn.className="deleteBtn"
+
+        //edit button for each task
+        const editBtn=document.createElement("button")
+        editBtn.textContent="Edit"
+        editBtn.className="editBtn"
 
         //event listener on complete button
         completeBtn.addEventListener("click", function(){
@@ -150,6 +170,15 @@ function renderTasks(){
             renderTasks()
         })
 
+        //event listener for edit button
+        editBtn.addEventListener("click",function(){
+            let newTask=prompt("Edit your task",task.name)
+            if(newTask==null || newTask.trim()=="") return
+            task.name=newTask.trim()
+            saveData()
+            renderTasks()
+        })
+
         newDiv.className="task-box"
 
         taskSpan.className="task-span"
@@ -170,6 +199,7 @@ function renderTasks(){
 
         btnDiv.append(completeBtn)
         btnDiv.append(deleteBtn)
+        btnDiv.append(editBtn)
         newDiv.append(taskSpan)
         newDiv.append(btnDiv)
         
