@@ -172,11 +172,7 @@ function renderTasks(){
 
         //event listener for edit button
         editBtn.addEventListener("click",function(){
-            let newTask=prompt("Edit your task",task.name)
-            if(newTask==null || newTask.trim()=="") return
-            task.name=newTask.trim()
-            saveData()
-            renderTasks()
+            editTask(task,nameSpan)
         })
 
         newDiv.className="task-box"
@@ -184,12 +180,17 @@ function renderTasks(){
         taskSpan.className="task-span"
         taskSpan.id=task.id
         nameSpan.className="name-span"
+        nameSpan.textContent=`${task.name}`
+        //inline editing by double click
+        nameSpan.addEventListener("dblclick",function(){
+            editTask(task, nameSpan)
+        })
+
         catSpan.className="cat-span"
         catSpan.classList.add(`${task.category}`)
         xpSpan.className="xp-span"
         btnDiv.className="btnDiv"
         
-        nameSpan.textContent=`${task.name}`
         catSpan.textContent=`${task.category}`
         xpSpan.textContent=`+${task.xp} XP`
         taskSpan.append(nameSpan)
@@ -369,6 +370,29 @@ function giveDailyBonus(user){
     return true
 }
 
+//function to edit task - inline
+function editTask(task, nameSpan){
+    const newInp=document.createElement("input")
+    newInp.value=task.name
+    
+    // Replace the task name with the input field
+    nameSpan.replaceWith(newInp)
+
+    //save changes when user presses enter
+    newInp.addEventListener("keydown",function(event){
+        if(event.key==="Enter"){
+            const updatedName=newInp.value.trim()
+
+            if(updatedName=="") return
+
+            task.name=updatedName
+            saveData()
+            renderTasks()
+        }
+    })
+    
+
+}
 renderTasks()
 renderStats()
 checkStreakOnLoad()
