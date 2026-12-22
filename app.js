@@ -4,9 +4,9 @@ yesterday.setDate(today.getDate()-1)
 
 //tasks array of task objects
 let tasks=[
-    {id: 1, name: "Create clockit basic", xp: 20, completed: false, category: "medium",  createdAt: Date.now(), completedAt: Date.now()},
-    {id: 2, name: "Do dsa hard problem", xp: 30, completed: false, category: "hard", createdAt: Date.now(), completedAt: Date.now()},
-    {id: 3, name: "Create hackerrank profile", xp: 10, completed: false, category: "easy", createdAt: Date.now(), completedAt: Date.now()},
+    {id: 1, name: "Create clockit basic", xp: 20, completed: false, category: "medium",  createdAt: Date.now()},
+    {id: 2, name: "Do dsa hard problem", xp: 30, completed: false, category: "hard", createdAt: Date.now()},
+    {id: 3, name: "Create hackerrank profile", xp: 10, completed: false, category: "easy", createdAt: Date.now()},
 ]
 
 //a user object
@@ -269,20 +269,25 @@ function addTask(tasks,input,category){
 }
 
 //event listener on add button
+const emptyInp=document.getElementById("empty-input")
+const input=document.getElementById("task-name")
 const addBtn=document.getElementById("add-btn")
 addBtn.addEventListener('click',function(){
-    const input=document.getElementById("task-name")
     const cat=document.getElementById("category-select").value
 
     //check if input and category are valid
     if(input.value.trim()==""){
-        alert("Please enter a task")
+        emptyInp.classList.add("show")
     }else{
         addTask(tasks,input.value.trim(),cat)
         renderTasks()  
-        input.value=""
+        input.value=""     
     }
 
+})
+
+input.addEventListener("input",function(){
+    emptyInp.classList.remove("show")
 })
 
 //show toast message
@@ -347,13 +352,8 @@ function setActive(curr){
 
 //get number of tasks completed today
 function getTodayCount(){
-    let count=0;
-    let taskCopy=tasks.filter(task=>new Date(task.completedAt).toDateString()==today.toDateString())
-    for(let task of taskCopy){
-        count++;
-    }
-
-    return count
+    const todayStr=new Date().toDateString()
+    return tasks.filter(task=> task.completed && new Date(task.completedAt).toDateString()==todayStr).length
 }
 
 //fuction to give daily bonus
@@ -372,11 +372,13 @@ function giveDailyBonus(user){
 
 //function to edit task - inline
 function editTask(task, nameSpan){
+    let finished=false
     const newInp=document.createElement("input")
     newInp.value=task.name
     
     // Replace the task name with the input field
     nameSpan.replaceWith(newInp)
+    newInp.focus()
 
     //save changes when user presses enter
     newInp.addEventListener("keydown",function(event){
@@ -386,12 +388,28 @@ function editTask(task, nameSpan){
             if(updatedName=="") return
 
             task.name=updatedName
+            finished=true
             saveData()
             renderTasks()
         }
+
+        if(event.key==="Escape"){
+            finished=true
+            renderTasks()
+        }
+
+    })
+
+    newInp.addEventListener("blur",function(){
+        if(finished==false){
+            const updatedName=newInp.value.trim()
+            if(updatedName=="") return
+            task.name=updatedName
+            renderTasks()
+        } 
+            
     })
     
-
 }
 renderTasks()
 renderStats()
