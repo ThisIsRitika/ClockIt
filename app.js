@@ -16,6 +16,8 @@ let user={
     streak: 2,
     lastCompletedDate: yesterday,
     lastBonusDate: null,
+    todayCount: 0,
+    countDate: new Date().toDateString(),
 }
 
 //saving tasks and user in local storage
@@ -46,9 +48,16 @@ function addXP(xp,user){
 
 //complete task function to complete a task which leads to adding xp and recalculating user level
 function completeTask(task,user){
+    const today=new Date().toDateString()
     if(task.completed==true) return
     task.completed=true
     task.completedAt=Date.now()
+    if(user.countDate==today) user.todayCount+=1
+    else{
+        user.countDate=today
+        user.todayCount=1
+    }
+    
 
     addXP(task.xp,user)
     calculateLevel(user)
@@ -134,16 +143,19 @@ function renderTasks(){
         const completeBtn=document.createElement("button")
         completeBtn.textContent="Complete"
         completeBtn.className="completeBtn"
+        completeBtn.classList.add("taskBtn")
 
         //delete button for each task
         const deleteBtn=document.createElement("button")
         deleteBtn.textContent="Delete"
         deleteBtn.className="deleteBtn"
+        deleteBtn.classList.add("taskBtn")
 
         //edit button for each task
         const editBtn=document.createElement("button")
         editBtn.textContent="Edit"
         editBtn.className="editBtn"
+        editBtn.classList.add("taskBtn")
 
         //event listener on complete button
         completeBtn.addEventListener("click", function(){
@@ -207,6 +219,7 @@ function renderTasks(){
         //check if task is completed
         if(task.completed==true){
             completeBtn.disabled=true
+            editBtn.disabled=true
             nameSpan.classList.add("done")
         }
 
@@ -250,9 +263,12 @@ function renderStats(){
     requestAnimationFrame(() => {
         xpBar.style.transition = ""          // 3. restore it after the browser has drawn
     })
-
-    let count=getTodayCount()
-    displayCount.textContent=count
+    
+    const today=new Date().toDateString()
+    if(user.countDate!=today){
+        user.todayCount=0
+    }
+    displayCount.textContent=`${user.todayCount}`
 
 }
 
@@ -350,11 +366,6 @@ function setActive(curr){
     curr.classList.add("active")
 }
 
-//get number of tasks completed today
-function getTodayCount(){
-    const todayStr=new Date().toDateString()
-    return tasks.filter(task=> task.completed && new Date(task.completedAt).toDateString()==todayStr).length
-}
 
 //fuction to give daily bonus
 const Daily_GOAL=3
@@ -363,7 +374,7 @@ function giveDailyBonus(user){
     const today=new Date().toDateString()
 
     if(user.lastBonusDate==today) return false
-    if(getTodayCount()<Daily_GOAL) return false
+    if(user.todayCount<Daily_GOAL) return false
 
     addXP(Daily_BONUS,user)
     user.lastBonusDate=today
@@ -385,7 +396,10 @@ function editTask(task, nameSpan){
         if(event.key==="Enter"){
             const updatedName=newInp.value.trim()
 
-            if(updatedName=="") return
+            if(updatedName==""){
+                renderTasks()
+                return
+            }
 
             task.name=updatedName
             finished=true
@@ -405,14 +419,26 @@ function editTask(task, nameSpan){
             const updatedName=newInp.value.trim()
             if(updatedName=="") return
             task.name=updatedName
+            saveData()
             renderTasks()
         } 
             
     })
     
 }
+
+//check todays count
+function checkTodayCount(){
+    const today=new Date().toDateString()
+    if(user.countDate!=today){
+        user.todayCount=0;
+        user.countDate=today
+    }
+    saveData()
+}
+
+checkTodayCount()
 renderTasks()
 renderStats()
 checkStreakOnLoad()
-
 

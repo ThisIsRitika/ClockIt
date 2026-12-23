@@ -3,6 +3,10 @@
     padding: 0;
 }
 
+:root{
+    --main: #384358;
+}
+
 body{
     background-color: whitesmoke;
 }
@@ -28,10 +32,10 @@ body{
     text-align: center;
     margin: 25px;
     padding: 10px;
-    border: solid #384358 2px;
+    border: solid var(--main) 2px;
     border-radius: 25px;
     background-color: whitesmoke;
-    color: #384358;
+    color: var(--main);
 }
 
 .stat-name{
@@ -68,7 +72,7 @@ body{
     min-height: 350px;
     max-width: 700px;
     margin: 20px auto;
-    border: solid #384358 2px;
+    border: solid var(--main) 2px;
     border-radius: 20px;
     
 }
@@ -78,7 +82,7 @@ body{
     height: 42px;
     margin: 10px;
     padding: 10px 10px;
-    border:solid #384358 2px;
+    border:solid var(--main) 2px;
     border-radius: 10px;
 }
 
@@ -102,15 +106,6 @@ body{
     width: 100px;
 }
 
-/* add button */
-#add-btn{
-    height: 32px;
-    width: 100px;
-    appearance: none;
-    border: solid #384358 1px;
-    background-color: white;
-}
-
 /* container of task and buttons */
 .task-box{
     display: flex;
@@ -123,22 +118,26 @@ body{
     display: flex;
     align-items: center;
     flex: 1;
+    min-width: 0;
 }
 
 /* task name  */
 .name-span{
     font-size: 20px;
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
-/* task category */
-.cat-span{
+/* task category and xp */
+.cat-span, .xp-span{
     width: 90px;
     margin: 5px;
     padding: 5px;
     text-align: center;
-    border: solid #384358 1px;
+    border: solid var(--main) 1px;
     border-radius: 5px;
+    flex-shrink: 0;
 }
 
 /* all three categories */
@@ -153,24 +152,18 @@ body{
 .hard{
     background-color: rgba(255, 0, 0, 0.224);
 }
-/* task xp */
+
+/* task xp background*/
 .xp-span{
-    width: 90px;
-    margin: 5px;
-    padding: 5px;
-    text-align: center;
-    border: solid #384358 1px;
-    border-radius: 5px;
     background-color:#38435816
 }
 
-/* complete button */
-.completeBtn{
-    margin: 8px;
-    padding: 5px;
+/* all task buttons appearance */
+.taskBtn,
+#add-btn{
     appearance: none;
     background-color: white;
-    border: solid #384358 1px;
+    border: solid var(--main) 1px;
 }
 
 /* task done then done class added to list */
@@ -178,31 +171,18 @@ body{
     text-decoration: line-through;
 }
 
-/* delete button */
-.deleteBtn{
+/* paramenter of all the buttons of single task */
+.taskBtn{
     margin: 8px;
     padding: 5px;
-    appearance: none;
-    background-color: white;
-    border: solid #384358 1px;
 }
 
-/* edit button */
-.editBtn{
-    margin: 8px;
-    padding: 5px;
-    appearance: none;
-    background-color: white;
-    border: solid #384358 1px;
+/* add button parameter*/
+#add-btn{
+    height: 32px;
+    width: 100px;
 }
-/* delete button */
-.deleteBtn{
-    margin: 8px;
-    padding: 5px;
-    appearance: none;
-    background-color: white;
-    border: solid #384358 1px;
-}
+
 
 /* xp bar */
 .stat-bar{
@@ -214,7 +194,7 @@ body{
 .xp-bar{
     width: 500px;
     height: 12px;
-    border: solid #384358 1px;
+    border: solid var(--main) 1px;
     border-radius: 10px;
     overflow: hidden;
 }
@@ -233,7 +213,7 @@ body{
     transform: translateX(-50%);   /* centers it, since left: 50% aligns its left edge */
     z-index: 10;                   /* keeps it above everything else */
     padding: 10px;
-    border: solid #384358 1px;
+    border: solid var(--main) 1px;
     border-radius: 35px;
     background-color: rgb(240, 165, 255);
     text-align: center;
@@ -264,7 +244,7 @@ body{
     height: 40px;
     text-align: center;
     padding: 3px;
-    border: solid #384358 1px;
+    border: solid var(--main) 1px;
     border-radius: 25px;
 }
 
@@ -275,7 +255,7 @@ body{
 /* empty state- when no task in any of the filter */
 .empty-state{
     text-align: center;
-    color: #384358;
+    color: var(--main);
     opacity: 0.6;
     font-style: italic;
     padding: 30px 0;
