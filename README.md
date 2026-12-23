@@ -6,7 +6,7 @@ ClockIt is a simple task management application built using HTML, CSS, and JavaS
 
 ## 📸 Preview
 
-![ClockIt Preview](./assets/clockit_v1.png)
+![ClockIt Preview](./assets/clockit-v1.png)
 
 ## ✨ Features
 
