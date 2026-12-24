@@ -1,111 +1,274 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+*{
+    margin: 0;
+    padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+:root{
+    --main: #384358;
 }
 
-body {
-  margin: 0;
+body{
+    background-color: whitesmoke;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+#task-list{
+    padding: 10px 20px;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+
+/* stats styling */
+.container{
+    display: flex;
+    min-height: 50px;
+    max-width: 800px;
+    margin: 5px auto;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+.stat-card{
+    height: 35px;
+    width: 195px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin: 25px;
+    padding: 10px;
+    border: solid var(--main) 2px;
+    border-radius: 25px;
+    background-color: whitesmoke;
+    color: var(--main);
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
+
+.stat-name{
+    font-weight: bold;
+}
+
+#streak{
+    position: relative;
+}
+
+.corner-text{
+    position: absolute;
+    top: 2px;    /* Distance from the top edge */
+    right: 100px;  /* Distance from the right edge */
+    font-size: 12px;
+    color: #666;
+}
+
+#streak-icon{
+    position: absolute;
+    top: 28px;
+    left: 45px;
+}
+
+
+.display-stats{
+    margin-top: 5px;
+    font-style: italic;
+}
+
+
+/* main input task box with add input and task list*/
+.input-task-container{
+    min-height: 350px;
+    max-width: 700px;
+    margin: 20px auto;
+    border: solid var(--main) 2px;
+    border-radius: 20px;
+    
+}
+ /* add input box */
+.input-container{
+    text-align: center;
+    height: 42px;
+    margin: 10px;
+    padding: 10px 10px;
+    border:solid var(--main) 2px;
+    border-radius: 10px;
+}
+
+/* input label */
+.input-label{
+    margin-right: 10px;
     font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+    font-style: italic;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* input box */
+#task-name{
+    box-sizing: border-box;
+    width: 280px;
+    padding: 7px;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* category */
+#category-select{
+    height: 32px;
+    width: 100px;
+}
+
+/* container of task and buttons */
+.task-box{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* task */
+.task-span{
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+/* task name  */
+.name-span{
+    font-size: 20px;
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* task category and xp */
+.cat-span, .xp-span{
+    width: 90px;
+    margin: 5px;
+    padding: 5px;
+    text-align: center;
+    border: solid var(--main) 1px;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+
+/* all three categories */
+.easy{
+    background-color: rgba(172, 255, 47, 0.224);
+}
+
+.medium{
+    background-color: rgba(255, 166, 0, 0.196);
+}
+
+.hard{
+    background-color: rgba(255, 0, 0, 0.224);
+}
+
+/* task xp background*/
+.xp-span{
+    background-color:#38435816
+}
+
+/* all task buttons appearance */
+.taskBtn,
+#add-btn{
+    appearance: none;
+    background-color: white;
+    border: solid var(--main) 1px;
+}
+
+/* task done then done class added to list */
+.done{
+    text-decoration: line-through;
+}
+
+/* paramenter of all the buttons of single task */
+.taskBtn{
+    margin: 8px;
+    padding: 5px;
+}
+
+/* add button parameter*/
+#add-btn{
+    height: 32px;
+    width: 100px;
+}
+
+
+/* xp bar */
+.stat-bar{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+.xp-bar{
+    width: 500px;
+    height: 12px;
+    border: solid var(--main) 1px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#xp-fill{
+    height: 100%;
+    background-color: rgba(114, 177, 250, 0.525);
+    transition: width 2s ease-in;
+}
+
+/* toast message div */
+#toast{
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);   /* centers it, since left: 50% aligns its left edge */
+    z-index: 10;                   /* keeps it above everything else */
+    padding: 10px;
+    border: solid var(--main) 1px;
+    border-radius: 35px;
+    background-color: rgb(240, 165, 255);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;      /* fades in and out */
+}
+
+/* when show class added to the classList */
+#toast.show{
+    opacity: 1;
+}
+
+/* filters */
+.all-filters{
+    width: 300px;
+    height: 50px;
+    display: flex;
+    align-items:center;
+    justify-content: space-around;
+    padding: 5px;
+    margin: auto;
+    margin-top: 5px;
+}
+
+.filter-btns{
+    width: 80px;
+    height: 40px;
+    text-align: center;
+    padding: 3px;
+    border: solid var(--main) 1px;
+    border-radius: 25px;
+}
+
+.active{
+    background-color:rgba(168, 255, 127, 0.553);
+}
+
+/* empty state- when no task in any of the filter */
+.empty-state{
+    text-align: center;
+    color: var(--main);
+    opacity: 0.6;
+    font-style: italic;
+    padding: 30px 0;
+}
+
+/* empty-input: when input field is left empty */
+#empty-input{
+    color: red;
+    font-size: 15px;
+    visibility: hidden;
+    width: 450px;
+}
+
+#empty-input.show{
+    visibility: visible;
 }
