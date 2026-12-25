@@ -24,6 +24,7 @@ const User={
 function App() {
   const [tasks, setTasks] = useState(initialTasks)
   const [user, setUser] = useState(User)
+  //const completedCount=(tasks.filter(t=>t.completed==true)).length
   function handleDelete(id){
     setTasks(deleteTask(tasks, id))
   }
@@ -38,6 +39,7 @@ function App() {
 
   return <>
     <h1>ClockIt</h1>
+    <p>XP: {user.totalXp} | Level: {user.level} | Streak: {user.streak} | Today Count: {user.todayCount}</p>
     <div id="task-list">
       {tasks.map((task)=>(
         <TaskItem key={task.id} task={task} onDelete={handleDelete} onComplete={handleComplete} />
