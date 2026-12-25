@@ -1,17 +1,46 @@
 import TaskItem from "./components/TaskItem"
+import { useState } from "react"
+import { deleteTask } from "./utils"
+import { completeTask } from "./utils"
 
-const tasks=[
+const initialTasks=[
   {id:1, name:"Task1", xp:20, completed: false, category: "medium"},
   {id:2, name:"Task2", xp:10, completed: false, category: "medium"},
   {id:3, name:"Task3", xp:30, completed: false, category: "medium"},
 ]
 
+const yesterday = new Date()
+yesterday.setDate(yesterday.getDate() - 1)
+
+const User={
+  totalXp: 90,
+  level: 1,
+  lastCompletedDate: yesterday,
+  lastBonusDate: null,
+  todayCount: 0,
+  countDate: new Date().toDateString(),
+  streak: 2,
+}
 function App() {
+  const [tasks, setTasks] = useState(initialTasks)
+  const [user, setUser] = useState(User)
+  function handleDelete(id){
+    setTasks(deleteTask(tasks, id))
+  }
+
+  function handleComplete(task){
+    const newTask={...task}
+    const newUser={...user}
+    completeTask(newTask, newUser)
+    setTasks(tasks.map(t => t.id === newTask.id ? newTask : t))
+    setUser(newUser)
+  }
+
   return <>
     <h1>ClockIt</h1>
     <div id="task-list">
-      {tasks.map((item)=>(
-        <TaskItem key={item.id} task={item} />
+      {tasks.map((task)=>(
+        <TaskItem key={task.id} task={task} onDelete={handleDelete} onComplete={handleComplete} />
       ))}
     </div>
   </>
