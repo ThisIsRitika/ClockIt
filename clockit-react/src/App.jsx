@@ -1,7 +1,9 @@
 import TaskItem from "./components/TaskItem"
+import TaskForm from "./components/TaskForm"
 import { useState } from "react"
 import { deleteTask } from "./utils"
 import { completeTask } from "./utils"
+import { addTask } from "./utils"
 
 const initialTasks=[
   {id:1, name:"Task1", xp:20, completed: false, category: "medium"},
@@ -25,10 +27,12 @@ function App() {
   const [tasks, setTasks] = useState(initialTasks)
   const [user, setUser] = useState(User)
   //const completedCount=(tasks.filter(t=>t.completed==true)).length
+  //Delete function handler
   function handleDelete(id){
     setTasks(deleteTask(tasks, id))
   }
 
+  //complete handler
   function handleComplete(task){
     const newTask={...task}
     const newUser={...user}
@@ -37,8 +41,14 @@ function App() {
     setUser(newUser)
   }
 
+  //add task handler
+  function handleAdd(name,category){
+    setTasks(addTask(tasks,name,category))
+  }
+
   return <>
     <h1>ClockIt</h1>
+    <TaskForm onAdd={handleAdd}/>
     <p>XP: {user.totalXp} | Level: {user.level} | Streak: {user.streak} | Today Count: {user.todayCount}</p>
     <div id="task-list">
       {tasks.map((task)=>(
