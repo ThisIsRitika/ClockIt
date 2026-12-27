@@ -4,6 +4,8 @@ import { useState } from "react"
 import { deleteTask } from "./utils"
 import { completeTask } from "./utils"
 import { addTask } from "./utils"
+import XpBar from "./components/XpBar"
+import StreakBadge from "./components/StreakBadge"
 
 const initialTasks=[
   {id:1, name:"Task1", xp:20, completed: false, category: "medium"},
@@ -16,7 +18,7 @@ yesterday.setDate(yesterday.getDate() - 1)
 
 const User={
   totalXp: 90,
-  level: 1,
+  level: 0,
   lastCompletedDate: yesterday,
   lastBonusDate: null,
   todayCount: 0,
@@ -49,7 +51,9 @@ function App() {
   return <>
     <h1>ClockIt</h1>
     <TaskForm onAdd={handleAdd}/>
-    <p>XP: {user.totalXp} | Level: {user.level} | Streak: {user.streak} | Today Count: {user.todayCount}</p>
+    <p>XP: {user.totalXp} | Level: {user.level} | Today Count: {user.todayCount}</p>
+    <StreakBadge streak={user.streak}/>
+    <XpBar totalXp={user.totalXp} />
     <div id="task-list">
       {tasks.map((task)=>(
         <TaskItem key={task.id} task={task} onDelete={handleDelete} onComplete={handleComplete} />
