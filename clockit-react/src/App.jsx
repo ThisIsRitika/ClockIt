@@ -1,6 +1,6 @@
 import TaskItem from "./components/TaskItem"
 import TaskForm from "./components/TaskForm"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { deleteTask } from "./utils"
 import { completeTask } from "./utils"
 import { addTask } from "./utils"
@@ -25,10 +25,29 @@ const User={
   countDate: new Date().toDateString(),
   streak: 2,
 }
+
+
 function App() {
-  const [tasks, setTasks] = useState(initialTasks)
-  const [user, setUser] = useState(User)
-  //const completedCount=(tasks.filter(t=>t.completed==true)).length
+  const [tasks, setTasks] = useState(()=>{
+    const saved=JSON.parse(localStorage.getItem("tasks"))
+    return saved === null ? initialTasks : saved
+  })
+  const [user, setUser] = useState(()=>{
+    const saved=JSON.parse(localStorage.getItem("user"))
+    if(saved===null) return User
+    if(saved.lastCompletedDate!=null){
+      saved.lastCompletedDate=new Date(saved.lastCompletedDate)
+    }
+    return saved
+  })
+
+
+  //useEffect
+  useEffect(()=>{
+    localStorage.setItem("tasks",JSON.stringify(tasks))
+    localStorage.setItem("user",JSON.stringify(user))
+  },[tasks,user])
+
   //Delete function handler
   function handleDelete(id){
     setTasks(deleteTask(tasks, id))
