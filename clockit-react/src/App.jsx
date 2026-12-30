@@ -58,11 +58,11 @@ function App() {
   }
 
   //toast message states
-  const [toastMessage, setToastMessage]=useState("")
   const [showToast, setShowToast]=useState(false)
+  const [toastQueue, setToastQueue]=useState([])
 
   function handleToast(message){
-    setToastMessage(message)
+    setToastQueue(prevQueue=>[...prevQueue,message])
     setShowToast(true)
   }
 
@@ -87,11 +87,14 @@ function App() {
     }
 
     if(user.lastCompletedDate.toDateString()!=yesterday.toDateString() && user.lastCompletedDate.toDateString()!=today.toDateString()){
-        user.streak=0
+        setUser(prevUser=>({
+          ...prevUser,
+          streak: 0
+        }))
     }
-  })
+  },[user.lastCompletedDate])
 
-  //Delete function handler
+  //Delete function handler 
   function handleDelete(id){
     setTasks(deleteTask(tasks, id))
   }
@@ -118,7 +121,7 @@ function App() {
   }
 
   return <>
-    <Toast message={toastMessage} show={showToast} setShowToast={setShowToast}/>
+    <Toast messages={toastQueue} show={showToast} setShowToast={setShowToast} setToastQueue={setToastQueue}/>
     <h1>ClockIt</h1>
     <TaskForm onAdd={handleAdd}/>
     <p>XP: {user.totalXp} | Level: {user.level} | Today Count: {user.todayCount}</p>

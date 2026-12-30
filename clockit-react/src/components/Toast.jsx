@@ -1,19 +1,26 @@
 import {useEffect} from 'react'
 
-function Toast({message, show, setShowToast}) {
+function Toast({messages, show, setShowToast, setToastQueue}) {
     useEffect(()=>{
-        if(!show) return
+        if(!show && messages.length===0) return
 
         const timer=setTimeout(()=>{
-            setShowToast(false)
+            setToastQueue(prevQueue=>{
+              const newQueue=prevQueue.slice(1)
+              
+              if(newQueue.length===0) setShowToast(false)
+
+              return newQueue
+            })
+            
         },3000)
 
         return ()=> clearTimeout(timer)
-    },[show, message])
+    },[show, messages, setToastQueue])
 
   return (
     <div id='toast' className={show ? 'show' : ''}>
-      {message}
+      {messages[0]}
     </div>
   )
 }
